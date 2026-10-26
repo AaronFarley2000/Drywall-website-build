@@ -39,6 +39,11 @@ export default function Footer() {
           <h4>Other Links</h4>
           <ul className="footer-links">
             <li>
+              <a href="https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1001455" target="_blank" rel="noopener noreferrer">
+                Verify California Contractor License #1001455 (CSLB)
+              </a>
+            </li>
+            <li>
               <a href="https://farleycdinc.com/" target="_blank" rel="noopener noreferrer">
                 Main Website
               </a>
