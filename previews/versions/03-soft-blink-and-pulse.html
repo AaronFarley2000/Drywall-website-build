@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCD Drywall | Homepage preview for Danny</title>
+<base href="https://drywallfcdinc.com/">
+<link rel="stylesheet" href="/style.css?v=c9582ce4a240">
+<link rel="stylesheet" href="/reference-theme.css?v=c9582ce4a240">
+<style>
+  .preview-bar {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem;padding:.65rem 1rem;background:#182535;color:white;font:600 14px system-ui}
+  .preview-bar button {border:1px solid #aab6c4;border-radius:5px;background:transparent;color:white;padding:.35rem .65rem;cursor:pointer;font:inherit}
+  .preview-bar button[aria-pressed="true"] {background:white;color:#182535}
+  body[data-preview="proposed"] .home-hero .actions > .button:first-child {padding:1.05em 1.45em;font-size:1.06em;background:#ff7b24;color:#141414}
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-preview="proposed"] .home-hero .actions > .button:first-child {animation:estimate-pulse 2.2s ease-out 2}
+    @keyframes estimate-pulse {
+      0% {background-color:#ff7b24;box-shadow:0 0 0 0 rgba(255,123,36,.43)}
+      35% {background-color:#ffa05a;box-shadow:0 0 0 12px rgba(255,123,36,.19)}
+      80%,100% {background-color:#ff7b24;box-shadow:0 0 0 22px rgba(255,123,36,0)}
+    }
+  }
+</style>
+</head>
+<body data-preview="proposed">
+<div class="preview-bar" role="group" aria-label="Homepage comparison">
+  <span>Local review · FCD Drywall homepage hero</span>
+  <button type="button" data-mode="current" aria-pressed="false">Current</button>
+  <button type="button" data-mode="proposed" aria-pressed="true">Proposed</button>
+</div>
+<header><div class="wrap nav"><a href="/" class="brand fcd-wordmark" aria-label="FCD Drywall home"><span>FCD Drywall</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="/" aria-current="page">Home</a><a href="/about/">About</a><a href="/services/">Services</a><a href="/service-areas/">Service Areas</a><a href="/#completed-projects">Completed Projects</a><a href="/contact/">Contact</a><a class="nav-call" href="tel:+19499895597">949-989-5597</a><a class="nav-quote" href="/priceestimator/">Calculate your free Estimate</a></nav></div></header>
+<main>
+<section class="home-hero"><div class="wrap home-hero-layout"><div class="hero-content"><p class="eyebrow">RESIDENTIAL &amp; COMMERCIAL</p><h1>Drywall repair<br>specialist</h1><p>Professional drywall repair, texture matching, ceiling repair, patchwork, drywall installation, and interior finishing services for homes, offices, retail spaces, apartments, and commercial properties.</p><div class="actions"><a class="button" href="/priceestimator/">Calculate your free Estimate<span aria-hidden="true">↗</span></a><a class="button outline" href="tel:+19499895597">Call Now <span aria-hidden="true">→</span></a></div></div><div class="home-introduction"><video controls playsinline preload="none" poster="/videos/homepage-welcome.jpg" aria-label="Introduction to FCD Drywall"><source src="/videos/homepage-welcome.mp4" type="video/mp4">Your browser does not support video.</video></div></div></section>
+</main>
+<script>
+  const modes = document.querySelectorAll('[data-mode]');
+  for (const button of modes) {
+    button.addEventListener('click', () => {
+      document.body.dataset.preview = button.dataset.mode;
+      for (const option of modes) option.setAttribute('aria-pressed', String(option === button));
+    });
+  }
+  const menu = document.querySelector('.menu-toggle');
+  menu.addEventListener('click', () => {
+    const expanded = menu.getAttribute('aria-expanded') === 'true';
+    menu.setAttribute('aria-expanded', String(!expanded));
+    document.getElementById('navigation').classList.toggle('open', !expanded);
+  });
+</script>
+</body>
+</html>
